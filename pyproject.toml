@@ -1,0 +1,32 @@
+[project]
+name = "reconocimiento-locutor"
+version = "0.1.0"
+description = "Sistema de reconocimiento de locutor basado en Eigenvoices (SVD) y MFCCs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "librosa>=0.10.0",
+    "sounddevice>=0.4.6",
+    "soundcard>=0.4.3",
+    "scikit-learn>=1.3.0",
+    "joblib>=1.3.0",
+    "psutil>=6.0.0",
+    "torch>=2.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
