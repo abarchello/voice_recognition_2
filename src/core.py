@@ -39,7 +39,7 @@ def procesar_archivo_worker(wav_file, label):
     return None
 
 def ejecutar_entrenamiento():
-    """Orquesta todo el proceso de entrenamiento con paralelismo CPU."""
+    """Orquesta_todo el proceso de entrenamiento con paralelismo CPU."""
     X = []
     y = []
     

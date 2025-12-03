@@ -64,7 +64,7 @@ def recortar_silencio(audio, top_db=20):
     # Solo nos interesa el audio.
     audio_trim, _ = librosa.effects.trim(audio, top_db=top_db)
 
-    # Validación post-recorte: Si se recorta todo (silencio absoluto), devolver None
+    # Validación post-recorte: Si se recorta_todo (silencio absoluto), devolver None
     # Bajamos a 1600 muestras (0.1s) para permitir modos de "tiempo real" rápido.
     if len(audio_trim) < 1600:
         return None
