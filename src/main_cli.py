@@ -31,15 +31,28 @@ def vista_recolectar(killer=None):
     nombre = input("Ingrese el nombre del locutor: ").strip().lower()
     if not nombre: return
 
+    # Antiguo
+    '''print("\n--- MÉTODO DE RECOLECCIÓN ---")
+    print("[A] Grabar muestras manuales (Una por una)")
+    print("[B] Grabar leyendo texto (Automático)")
+    print("[C] Importar archivo existente")
+    metodo = input("Seleccione opción: ").upper() '''
+
     print("\n--- MÉTODO DE RECOLECCIÓN ---")
     print("[A] Grabar muestras manuales (Una por una)")
     print("[B] Grabar leyendo texto (Automático)")
     print("[C] Importar archivo existente")
     metodo = input("Seleccione opción: ").upper()
+    metodo = input("Seleccione opción: ").strip().upper()
+
+    if metodo not in {"A", "B", "C"}:
+        print("⚠️  Opción inválida. Debe ser A, B o C.")
+        return
+
 
     lista_muestras = []
 
-    if metodo == 'A':
+    '''if metodo == 'A':
         cantidad = int(input("¿Cuántas muestras? (5-10): "))
         user_dir = core.inicializar_entorno_usuario(nombre)
         for i in range(cantidad):
@@ -48,6 +61,46 @@ def vista_recolectar(killer=None):
             filename = user_dir / f"sample_manual_{int(time.time())}_{i}.wav"
             audio_io.grabar_audio_live(str(filename))
         return 
+
+    elif metodo == 'B':
+        print(f"\n📖 LEA: {TEXTO_LECTURA}")
+        input("Presione ENTER para comenzar...")
+        if killer and killer.kill_now: return
+        audio_largo = audio_io.grabar_audio_live(duracion=15)
+        if audio_largo is not None:
+            lista_muestras = audio_io.fragmentar_audio_largo(audio_largo)
+
+    elif metodo == 'C':
+        ruta = input("Ruta del archivo: ").strip().replace('"', '')
+        lista_muestras = audio_io.cargar_y_fragmentar(ruta)
+
+    if lista_muestras:
+        n = core.guardar_muestras(nombre, lista_muestras)
+        print(f"✅ Se guardaron {n} muestras nuevas para '{nombre}'.")
+    else:
+        if metodo != 'A': print("⚠️ No se generaron muestras válidas.")'''
+
+    if metodo == 'A':
+        cantidad = int(input("¿Cuántas muestras? (5-10): "))
+        try:
+            cantidad = int(input("¿Cuántas muestras? (5-10): "))
+        except ValueError:
+            print("⚠️  Debe ingresar un número válido de muestras.")
+            return
+
+        if cantidad < 1:
+            print("⚠️  Debe grabar al menos 1 muestra.")
+            return
+
+        user_dir = core.inicializar_entorno_usuario(nombre)
+        for i in range(cantidad):
+            if killer and killer.kill_now: return
+            if killer and killer.kill_now: return
+            input(f"Presione ENTER para grabar #{i + 1}...")
+            filename = user_dir / f"sample_manual_{int(time.time())}_{i}.wav"
+            audio_io.grabar_audio_live(str(filename))
+        return
+        return
 
     elif metodo == 'B':
         print(f"\n📖 LEA: {TEXTO_LECTURA}")

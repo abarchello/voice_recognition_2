@@ -42,6 +42,20 @@ uv run src/main_cli.py
 ```
 *(Nota: `uv run` ejecuta el script dentro del entorno virtual automáticamente).*
 
+Para abrir la interfaz gráfica (PyQt5):
+
+```bash
+uv run src/main_cli.py  # Opción 6 en el menú
+# o directamente
+uv run src/gui_app.py
+```
+Si ves un error de importación de PyQt5 en Windows, instala las dependencias con:
+
+```bash
+uv pip install PyQt5
+```
+
+
 ### Flujo de Trabajo:
 
 1.  **[1] Grabar Muestras**:
